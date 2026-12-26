@@ -1,0 +1,22 @@
+
+// use prisma-8
+
+enum DeliveryStatus {
+  PENDING
+  DISPATCHED
+  DELIVERED
+  FAILED
+}
+
+model Delivery {
+  id             Int            @id @default(autoincrement())
+  orderId        Int            @unique
+  deliveryStatus DeliveryStatus @default(PENDING)
+  dispatchedAt   DateTime?
+  deliveredAt    DateTime?
+  failureReason  String?
+  createdAt      DateTime       @default(now())
+  updatedAt      temporal.UpdatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+}

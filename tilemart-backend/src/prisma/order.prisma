@@ -1,0 +1,54 @@
+
+// use prisma-8
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+model Order {
+  id                      Int         @id @default(autoincrement())
+  userId                  Int
+  orderNumber             String(storage: varchar, length: 50) @unique
+  orderStatus             OrderStatus @default(PENDING)
+  subtotal                Decimal(precision: 12, scale: 2)
+  deliveryFee             Decimal(precision: 12, scale: 2) @default(0)
+  totalAmount             Decimal(precision: 12, scale: 2)
+  deliveryAddressSnapshot Json
+  createdAt               DateTime    @default(now())
+  updatedAt               temporal.UpdatedAt
+
+  user                  User                   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  items                 OrderItem[]
+  delivery              Delivery?
+  payment               Payment?
+  inventoryTransactions InventoryTransaction[]
+
+  @@index([userId, createdAt])
+  @@index([orderStatus, createdAt])
+}
+
+model OrderItem {
+  id                  Int      @id @default(autoincrement())
+  orderId             Int
+  productId           Int
+  productNameSnapshot String(storage: varchar, length: 200)
+  productCodeSnapshot String(storage: varchar, length: 50)
+  unitPriceSnapshot   Decimal(precision: 12, scale: 2)
+  quantity            Int
+  unitType            UnitType
+  tilesPerBoxSnapshot Int
+  lineTotal           Decimal(precision: 12, scale: 2)
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([productId])
+}
