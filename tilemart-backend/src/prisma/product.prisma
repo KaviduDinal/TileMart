@@ -1,0 +1,51 @@
+
+// use prisma-8
+
+model Category {
+  id           Int      @id @default(autoincrement())
+  categoryName String(storage: varchar, length: 150)
+  description  String?
+  status       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    temporal.UpdatedAt
+
+  products Product[]
+}
+
+model Product {
+  id            Int      @id @default(autoincrement())
+  categoryId    Int
+  productCode   String(storage: varchar, length: 50) @unique
+  productName   String(storage: varchar, length: 200)
+  tileLengthCm  Decimal(precision: 8, scale: 2)
+  tileWidthCm   Decimal(precision: 8, scale: 2)
+  color         String?
+  surfaceFinish String?
+  tilesPerBox   Int
+  pricePerBox   Decimal(precision: 12, scale: 2)
+  description   String?
+  status        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     temporal.UpdatedAt
+
+  category              Category               @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images                ProductImage[]
+  inventory             Inventory?
+  cartItems             CartItem[]
+  orderItems            OrderItem[]
+  inventoryTransactions InventoryTransaction[]
+
+  @@index([categoryId])
+  @@index([productName])
+}
+
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  productId Int
+  imageUrl  String  @unique
+  isPrimary Boolean @default(false)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([productId])
+}

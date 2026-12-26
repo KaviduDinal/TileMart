@@ -1,0 +1,27 @@
+
+// use prisma-8
+
+enum PaymentMethod {
+  COD
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+}
+
+model Payment {
+  id              Int           @id @default(autoincrement())
+  orderId         Int           @unique
+  collectedBy     Int?
+  paymentMethod   PaymentMethod @default(COD)
+  amountDue       Decimal(precision: 12, scale: 2)
+  amountCollected Decimal(precision: 12, scale: 2) @default(0)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  collectedAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       temporal.UpdatedAt
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  collector User? @relation("PaymentCollector", fields: [collectedBy], references: [id], onDelete: Restrict)
+}

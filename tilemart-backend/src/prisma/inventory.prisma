@@ -1,0 +1,43 @@
+
+// use prisma-8
+
+enum InventoryTransactionType {
+  STOCK_IN
+  RESERVATION
+  RELEASE
+  STOCK_OUT
+  CONVERSION
+  ADJUSTMENT
+}
+
+model Inventory {
+  id            Int      @id @default(autoincrement())
+  productId     Int      @unique
+  fullBoxes     Int      @default(0)
+  looseTiles    Int      @default(0)
+  reservedTiles Int      @default(0)
+  minimumStock  Int      @default(0)
+  updatedAt     temporal.UpdatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+}
+
+model InventoryTransaction {
+  id                  Int                     @id @default(autoincrement())
+  productId           Int
+  createdBy           Int
+  referenceOrderId    Int?
+  transactionType     InventoryTransactionType
+  boxChange           Int                     @default(0)
+  looseTileChange     Int                     @default(0)
+  reservedTileChange  Int                     @default(0)
+  reason              String?
+  createdAt           DateTime                @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  actor   User    @relation(fields: [createdBy], references: [id], onDelete: Restrict)
+  order   Order?  @relation(fields: [referenceOrderId], references: [id], onDelete: Restrict)
+
+  @@index([productId, createdAt])
+  @@index([referenceOrderId])
+}
