@@ -1,4 +1,3 @@
-
 // use prisma-8
 
 enum UserRole {
@@ -15,7 +14,7 @@ model User {
   id           Int          @id @default(autoincrement())
   name         String(storage: varchar, length: 150)
   email        String(storage: varchar, length: 191) @unique
-  phone String(storage: varchar, length: 20)?
+  phone        String(storage: varchar, length: 20)?
   password     String(storage: varchar, length: 255)
   role         UserRole     @default(CUSTOMER)
   customerType CustomerType?
@@ -28,6 +27,8 @@ model User {
   cart                  Cart?
   inventoryTransactions InventoryTransaction[]
   collectedPayments     Payment[] @relation("PaymentCollector")
+
+  @@map("user")
 }
 
 model Address {
@@ -43,4 +44,5 @@ model Address {
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId])
+  @@map("address")
 }

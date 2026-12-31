@@ -17,9 +17,9 @@ import type {
 } from '@prisma/orm-mysql/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'9516a046a8d3e51f3e8cc87974b19c8017f466355086151966ffdca497962b77'>;
+  StorageHashBase<'f499e2ef15b38ea6c3f843f4f111421687d4f96487c4b3ab3c7855115e041742'>;
 export type ExecutionHash =
-  ExecutionHashBase<'9deb5a3a1c25cf6dc6764ce5189301df7b7b5fba2bd550e392d3852f1cc70624'>;
+  ExecutionHashBase<'640a4649d65e8e683e841e628f5a3a30e5bf713fc10344b5975bf2c14f132501'>;
 export type ProfileHash =
   ProfileHashBase<'fa02ff6fd37f48c633e2762275d6869d6e98b48f969c2f2fae582c8f170a7600'>;
 
@@ -282,16 +282,16 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 type ColumnTypeOverrides = {
   readonly unbound: {
-    readonly CartItem: {
+    readonly cartitem: {
       readonly unitType: { readonly output: 'BOX' | 'TILE'; readonly input: 'BOX' | 'TILE' };
     };
-    readonly Delivery: {
+    readonly delivery: {
       readonly deliveryStatus: {
         readonly output: 'PENDING' | 'DISPATCHED' | 'DELIVERED' | 'FAILED';
         readonly input: 'PENDING' | 'DISPATCHED' | 'DELIVERED' | 'FAILED';
       };
     };
-    readonly InventoryTransaction: {
+    readonly inventorytransaction: {
       readonly transactionType: {
         readonly output:
           'STOCK_IN' | 'RESERVATION' | 'RELEASE' | 'STOCK_OUT' | 'CONVERSION' | 'ADJUSTMENT';
@@ -299,7 +299,7 @@ type ColumnTypeOverrides = {
           'STOCK_IN' | 'RESERVATION' | 'RELEASE' | 'STOCK_OUT' | 'CONVERSION' | 'ADJUSTMENT';
       };
     };
-    readonly Order: {
+    readonly order: {
       readonly orderStatus: {
         readonly output:
           | 'PENDING'
@@ -321,17 +321,17 @@ type ColumnTypeOverrides = {
           | 'CANCELLED';
       };
     };
-    readonly OrderItem: {
+    readonly orderitem: {
       readonly unitType: { readonly output: 'BOX' | 'TILE'; readonly input: 'BOX' | 'TILE' };
     };
-    readonly Payment: {
+    readonly payment: {
       readonly paymentMethod: { readonly output: 'COD'; readonly input: 'COD' };
       readonly paymentStatus: {
         readonly output: 'UNPAID' | 'PAID';
         readonly input: 'UNPAID' | 'PAID';
       };
     };
-    readonly User: {
+    readonly user: {
       readonly customerType: {
         readonly output: 'RETAIL' | 'CONTRACTOR';
         readonly input: 'RETAIL' | 'CONTRACTOR';
@@ -576,7 +576,7 @@ type ContractBase = Omit<
         readonly kind: 'mysql-namespace';
         readonly entries: {
           readonly table: {
-            readonly Address: {
+            readonly address: {
               columns: {
                 readonly addressLine: {
                   readonly dataType: 'mysql/varchar';
@@ -645,8 +645,8 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Address_userId_idx_a489d58a';
-                  readonly prefix: 'Address_userId_idx';
+                  readonly name: 'address_userId_idx_a489d58a';
+                  readonly prefix: 'address_userId_idx';
                   readonly columns: readonly ['userId'];
                   readonly unique: false;
                 },
@@ -655,18 +655,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Address';
+                    readonly tableName: 'address';
                     readonly columns: readonly ['userId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Cart: {
+            readonly cart: {
               columns: {
                 readonly createdAt: {
                   readonly dataType: 'mysql/datetime';
@@ -707,18 +707,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Cart';
+                    readonly tableName: 'cart';
                     readonly columns: readonly ['userId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly CartItem: {
+            readonly cartitem: {
               columns: {
                 readonly cartId: {
                   readonly dataType: 'mysql/int';
@@ -777,14 +777,14 @@ type ContractBase = Omit<
               ];
               indexes: readonly [
                 {
-                  readonly name: 'CartItem_cartId_idx_79939295';
-                  readonly prefix: 'CartItem_cartId_idx';
+                  readonly name: 'cartitem_cartId_idx_79939295';
+                  readonly prefix: 'cartitem_cartId_idx';
                   readonly columns: readonly ['cartId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'CartItem_productId_idx_5858600a';
-                  readonly prefix: 'CartItem_productId_idx';
+                  readonly name: 'cartitem_productId_idx_5858600a';
+                  readonly prefix: 'cartitem_productId_idx';
                   readonly columns: readonly ['productId'];
                   readonly unique: false;
                 },
@@ -793,30 +793,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'CartItem';
+                    readonly tableName: 'cartitem';
                     readonly columns: readonly ['cartId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Cart';
+                    readonly tableName: 'cart';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'CartItem';
+                    readonly tableName: 'cartitem';
                     readonly columns: readonly ['productId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Product';
+                    readonly tableName: 'product';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Category: {
+            readonly category: {
               columns: {
                 readonly categoryName: {
                   readonly dataType: 'mysql/varchar';
@@ -873,7 +873,7 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
-            readonly Delivery: {
+            readonly delivery: {
               columns: {
                 readonly createdAt: {
                   readonly dataType: 'mysql/datetime';
@@ -948,18 +948,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Delivery';
+                    readonly tableName: 'delivery';
                     readonly columns: readonly ['orderId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Order';
+                    readonly tableName: 'order';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Inventory: {
+            readonly inventory: {
               columns: {
                 readonly fullBoxes: {
                   readonly dataType: 'mysql/int';
@@ -1032,18 +1032,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Inventory';
+                    readonly tableName: 'inventory';
                     readonly columns: readonly ['productId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Product';
+                    readonly tableName: 'product';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly InventoryTransaction: {
+            readonly inventorytransaction: {
               columns: {
                 readonly boxChange: {
                   readonly dataType: 'mysql/int';
@@ -1139,26 +1139,26 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'InventoryTransaction_createdBy_idx_ba0f792f';
-                  readonly prefix: 'InventoryTransaction_createdBy_idx';
+                  readonly name: 'inventorytransaction_createdBy_idx_ba0f792f';
+                  readonly prefix: 'inventorytransaction_createdBy_idx';
                   readonly columns: readonly ['createdBy'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'InventoryTransaction_productId_createdAt_idx_58d1a09b';
-                  readonly prefix: 'InventoryTransaction_productId_createdAt_idx';
+                  readonly name: 'inventorytransaction_productId_createdAt_idx_58d1a09b';
+                  readonly prefix: 'inventorytransaction_productId_createdAt_idx';
                   readonly columns: readonly ['productId', 'createdAt'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'InventoryTransaction_productId_idx_5858600a';
-                  readonly prefix: 'InventoryTransaction_productId_idx';
+                  readonly name: 'inventorytransaction_productId_idx_5858600a';
+                  readonly prefix: 'inventorytransaction_productId_idx';
                   readonly columns: readonly ['productId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'InventoryTransaction_referenceOrderId_idx_662ca28c';
-                  readonly prefix: 'InventoryTransaction_referenceOrderId_idx';
+                  readonly name: 'inventorytransaction_referenceOrderId_idx_662ca28c';
+                  readonly prefix: 'inventorytransaction_referenceOrderId_idx';
                   readonly columns: readonly ['referenceOrderId'];
                   readonly unique: false;
                 },
@@ -1167,42 +1167,42 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'InventoryTransaction';
+                    readonly tableName: 'inventorytransaction';
                     readonly columns: readonly ['createdBy'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'InventoryTransaction';
+                    readonly tableName: 'inventorytransaction';
                     readonly columns: readonly ['productId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Product';
+                    readonly tableName: 'product';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'InventoryTransaction';
+                    readonly tableName: 'inventorytransaction';
                     readonly columns: readonly ['referenceOrderId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Order';
+                    readonly tableName: 'order';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Order: {
+            readonly order: {
               columns: {
                 readonly createdAt: {
                   readonly dataType: 'mysql/datetime';
@@ -1300,20 +1300,20 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['orderNumber'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Order_orderStatus_createdAt_idx_ea0aa662';
-                  readonly prefix: 'Order_orderStatus_createdAt_idx';
+                  readonly name: 'order_orderStatus_createdAt_idx_ea0aa662';
+                  readonly prefix: 'order_orderStatus_createdAt_idx';
                   readonly columns: readonly ['orderStatus', 'createdAt'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Order_userId_createdAt_idx_f726f04a';
-                  readonly prefix: 'Order_userId_createdAt_idx';
+                  readonly name: 'order_userId_createdAt_idx_f726f04a';
+                  readonly prefix: 'order_userId_createdAt_idx';
                   readonly columns: readonly ['userId', 'createdAt'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Order_userId_idx_a489d58a';
-                  readonly prefix: 'Order_userId_idx';
+                  readonly name: 'order_userId_idx_a489d58a';
+                  readonly prefix: 'order_userId_idx';
                   readonly columns: readonly ['userId'];
                   readonly unique: false;
                 },
@@ -1322,18 +1322,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Order';
+                    readonly tableName: 'order';
                     readonly columns: readonly ['userId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly OrderItem: {
+            readonly orderitem: {
               columns: {
                 readonly id: {
                   readonly dataType: 'mysql/int';
@@ -1409,14 +1409,14 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'OrderItem_orderId_idx_d284871b';
-                  readonly prefix: 'OrderItem_orderId_idx';
+                  readonly name: 'orderitem_orderId_idx_d284871b';
+                  readonly prefix: 'orderitem_orderId_idx';
                   readonly columns: readonly ['orderId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'OrderItem_productId_idx_5858600a';
-                  readonly prefix: 'OrderItem_productId_idx';
+                  readonly name: 'orderitem_productId_idx_5858600a';
+                  readonly prefix: 'orderitem_productId_idx';
                   readonly columns: readonly ['productId'];
                   readonly unique: false;
                 },
@@ -1425,30 +1425,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'OrderItem';
+                    readonly tableName: 'orderitem';
                     readonly columns: readonly ['orderId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Order';
+                    readonly tableName: 'order';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'OrderItem';
+                    readonly tableName: 'orderitem';
                     readonly columns: readonly ['productId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Product';
+                    readonly tableName: 'product';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Payment: {
+            readonly payment: {
               columns: {
                 readonly amountCollected: {
                   readonly dataType: 'mysql/decimal';
@@ -1539,8 +1539,8 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['orderId'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Payment_collectedBy_idx_995543b0';
-                  readonly prefix: 'Payment_collectedBy_idx';
+                  readonly name: 'payment_collectedBy_idx_995543b0';
+                  readonly prefix: 'payment_collectedBy_idx';
                   readonly columns: readonly ['collectedBy'];
                   readonly unique: false;
                 },
@@ -1549,30 +1549,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Payment';
+                    readonly tableName: 'payment';
                     readonly columns: readonly ['collectedBy'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Payment';
+                    readonly tableName: 'payment';
                     readonly columns: readonly ['orderId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Order';
+                    readonly tableName: 'order';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Product: {
+            readonly product: {
               columns: {
                 readonly categoryId: {
                   readonly dataType: 'mysql/int';
@@ -1682,14 +1682,14 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['productCode'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Product_categoryId_idx_15c304f2';
-                  readonly prefix: 'Product_categoryId_idx';
+                  readonly name: 'product_categoryId_idx_15c304f2';
+                  readonly prefix: 'product_categoryId_idx';
                   readonly columns: readonly ['categoryId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Product_productName_idx_f598d44c';
-                  readonly prefix: 'Product_productName_idx';
+                  readonly name: 'product_productName_idx_f598d44c';
+                  readonly prefix: 'product_productName_idx';
                   readonly columns: readonly ['productName'];
                   readonly unique: false;
                 },
@@ -1698,18 +1698,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Product';
+                    readonly tableName: 'product';
                     readonly columns: readonly ['categoryId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Category';
+                    readonly tableName: 'category';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly ProductImage: {
+            readonly productimage: {
               columns: {
                 readonly id: {
                   readonly dataType: 'mysql/int';
@@ -1749,8 +1749,8 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['imageUrl'] }];
               indexes: readonly [
                 {
-                  readonly name: 'ProductImage_productId_idx_5858600a';
-                  readonly prefix: 'ProductImage_productId_idx';
+                  readonly name: 'productimage_productId_idx_5858600a';
+                  readonly prefix: 'productimage_productId_idx';
                   readonly columns: readonly ['productId'];
                   readonly unique: false;
                 },
@@ -1759,18 +1759,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'ProductImage';
+                    readonly tableName: 'productimage';
                     readonly columns: readonly ['productId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'unbound' & NamespaceId;
-                    readonly tableName: 'Product';
+                    readonly tableName: 'product';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly User: {
+            readonly user: {
               columns: {
                 readonly createdAt: {
                   readonly dataType: 'mysql/datetime';
@@ -1920,31 +1920,31 @@ type ContractBase = Omit<
   readonly target: 'mysql';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Address: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Address' };
-    readonly Cart: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Cart' };
-    readonly CartItem: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'CartItem' };
-    readonly Category: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Category' };
-    readonly Delivery: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Delivery' };
-    readonly Inventory: {
+    readonly address: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Address' };
+    readonly cart: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Cart' };
+    readonly cartitem: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'CartItem' };
+    readonly category: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Category' };
+    readonly delivery: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Delivery' };
+    readonly inventory: {
       readonly namespace: 'unbound' & NamespaceId;
       readonly model: 'Inventory';
     };
-    readonly InventoryTransaction: {
+    readonly inventorytransaction: {
       readonly namespace: 'unbound' & NamespaceId;
       readonly model: 'InventoryTransaction';
     };
-    readonly Order: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Order' };
-    readonly OrderItem: {
+    readonly order: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Order' };
+    readonly orderitem: {
       readonly namespace: 'unbound' & NamespaceId;
       readonly model: 'OrderItem';
     };
-    readonly Payment: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Payment' };
-    readonly Product: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Product' };
-    readonly ProductImage: {
+    readonly payment: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Payment' };
+    readonly product: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'Product' };
+    readonly productimage: {
       readonly namespace: 'unbound' & NamespaceId;
       readonly model: 'ProductImage';
     };
-    readonly User: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'User' };
+    readonly user: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
@@ -2020,7 +2020,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Address';
+              readonly table: 'address';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly addressLine: { readonly column: 'addressLine' };
@@ -2087,7 +2087,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Cart';
+              readonly table: 'cart';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
@@ -2163,7 +2163,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'CartItem';
+              readonly table: 'cartitem';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly cartId: { readonly column: 'cartId' };
@@ -2233,7 +2233,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Category';
+              readonly table: 'category';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly categoryName: { readonly column: 'categoryName' };
@@ -2315,7 +2315,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Delivery';
+              readonly table: 'delivery';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
@@ -2379,7 +2379,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Inventory';
+              readonly table: 'inventory';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly fullBoxes: { readonly column: 'fullBoxes' };
@@ -2482,7 +2482,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'InventoryTransaction';
+              readonly table: 'inventorytransaction';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly boxChange: { readonly column: 'boxChange' };
@@ -2626,7 +2626,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Order';
+              readonly table: 'order';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
@@ -2728,7 +2728,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'OrderItem';
+              readonly table: 'orderitem';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly id: { readonly column: 'id' };
@@ -2834,7 +2834,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Payment';
+              readonly table: 'payment';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly amountCollected: { readonly column: 'amountCollected' };
@@ -3020,7 +3020,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Product';
+              readonly table: 'product';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly categoryId: { readonly column: 'categoryId' };
@@ -3078,7 +3078,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'ProductImage';
+              readonly table: 'productimage';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly id: { readonly column: 'id' };
@@ -3214,7 +3214,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'User';
+              readonly table: 'user';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
@@ -3361,7 +3361,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Cart';
+            readonly entry: 'cart';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3370,7 +3370,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'CartItem';
+            readonly entry: 'cartitem';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3379,7 +3379,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Category';
+            readonly entry: 'category';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3388,7 +3388,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Delivery';
+            readonly entry: 'delivery';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3397,7 +3397,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Inventory';
+            readonly entry: 'inventory';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3406,7 +3406,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Order';
+            readonly entry: 'order';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3415,7 +3415,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Payment';
+            readonly entry: 'payment';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3424,7 +3424,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Product';
+            readonly entry: 'product';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };
@@ -3433,7 +3433,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'User';
+            readonly entry: 'user';
             readonly field: 'updatedAt';
             readonly namespace: 'unbound';
           };

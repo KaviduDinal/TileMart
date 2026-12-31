@@ -4,55 +4,55 @@
   "target": "mysql",
   "profileHash": "fa02ff6fd37f48c633e2762275d6869d6e98b48f969c2f2fae582c8f170a7600",
   "roots": {
-    "Address": {
+    "address": {
       "model": "Address",
       "namespace": "unbound"
     },
-    "Cart": {
+    "cart": {
       "model": "Cart",
       "namespace": "unbound"
     },
-    "CartItem": {
+    "cartitem": {
       "model": "CartItem",
       "namespace": "unbound"
     },
-    "Category": {
+    "category": {
       "model": "Category",
       "namespace": "unbound"
     },
-    "Delivery": {
+    "delivery": {
       "model": "Delivery",
       "namespace": "unbound"
     },
-    "Inventory": {
+    "inventory": {
       "model": "Inventory",
       "namespace": "unbound"
     },
-    "InventoryTransaction": {
+    "inventorytransaction": {
       "model": "InventoryTransaction",
       "namespace": "unbound"
     },
-    "Order": {
+    "order": {
       "model": "Order",
       "namespace": "unbound"
     },
-    "OrderItem": {
+    "orderitem": {
       "model": "OrderItem",
       "namespace": "unbound"
     },
-    "Payment": {
+    "payment": {
       "model": "Payment",
       "namespace": "unbound"
     },
-    "Product": {
+    "product": {
       "model": "Product",
       "namespace": "unbound"
     },
-    "ProductImage": {
+    "productimage": {
       "model": "ProductImage",
       "namespace": "unbound"
     },
-    "User": {
+    "user": {
       "model": "User",
       "namespace": "unbound"
     }
@@ -331,7 +331,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Address"
+              "table": "address"
             }
           },
           "Cart": {
@@ -420,7 +420,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Cart"
+              "table": "cart"
             }
           },
           "CartItem": {
@@ -546,7 +546,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "CartItem"
+              "table": "cartitem"
             }
           },
           "Category": {
@@ -645,7 +645,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Category"
+              "table": "category"
             }
           },
           "Delivery": {
@@ -774,7 +774,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Delivery"
+              "table": "delivery"
             }
           },
           "Inventory": {
@@ -875,7 +875,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Inventory"
+              "table": "inventory"
             }
           },
           "InventoryTransaction": {
@@ -1047,7 +1047,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "InventoryTransaction"
+              "table": "inventorytransaction"
             }
           },
           "Order": {
@@ -1264,7 +1264,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Order"
+              "table": "order"
             }
           },
           "OrderItem": {
@@ -1428,7 +1428,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "OrderItem"
+              "table": "orderitem"
             }
           },
           "Payment": {
@@ -1601,7 +1601,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Payment"
+              "table": "payment"
             }
           },
           "Product": {
@@ -1878,7 +1878,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "Product"
+              "table": "product"
             }
           },
           "ProductImage": {
@@ -1949,7 +1949,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "ProductImage"
+              "table": "productimage"
             }
           },
           "User": {
@@ -2167,7 +2167,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "User"
+              "table": "user"
             }
           }
         }
@@ -2179,7 +2179,7 @@
       "unbound": {
         "entries": {
           "table": {
-            "Address": {
+            "address": {
               "columns": {
                 "addressLine": {
                   "codecId": "sql/varchar@1",
@@ -2252,7 +2252,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Address_userId_idx_a489d58a"
+                    "name": "address_userId_idx_a489d58a"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -2260,14 +2260,14 @@
                       "userId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Address"
+                    "tableName": "address"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -2276,8 +2276,8 @@
                   "columns": [
                     "userId"
                   ],
-                  "name": "Address_userId_idx_a489d58a",
-                  "prefix": "Address_userId_idx",
+                  "name": "address_userId_idx_a489d58a",
+                  "prefix": "address_userId_idx",
                   "unique": false
                 }
               ],
@@ -2288,7 +2288,7 @@
               },
               "uniques": []
             },
-            "Cart": {
+            "cart": {
               "columns": {
                 "createdAt": {
                   "codecId": "mysql/datetime@1",
@@ -2338,14 +2338,14 @@
                       "userId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Cart"
+                    "tableName": "cart"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -2363,7 +2363,7 @@
                 }
               ]
             },
-            "CartItem": {
+            "cartitem": {
               "columns": {
                 "cartId": {
                   "codecId": "mysql/int@1",
@@ -2430,7 +2430,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "CartItem_cartId_idx_79939295"
+                    "name": "cartitem_cartId_idx_79939295"
                   },
                   "onDelete": "cascade",
                   "source": {
@@ -2438,19 +2438,19 @@
                       "cartId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "CartItem"
+                    "tableName": "cartitem"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Cart"
+                    "tableName": "cart"
                   }
                 },
                 {
                   "index": {
-                    "name": "CartItem_productId_idx_5858600a"
+                    "name": "cartitem_productId_idx_5858600a"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -2458,14 +2458,14 @@
                       "productId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "CartItem"
+                    "tableName": "cartitem"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Product"
+                    "tableName": "product"
                   }
                 }
               ],
@@ -2474,16 +2474,16 @@
                   "columns": [
                     "cartId"
                   ],
-                  "name": "CartItem_cartId_idx_79939295",
-                  "prefix": "CartItem_cartId_idx",
+                  "name": "cartitem_cartId_idx_79939295",
+                  "prefix": "cartitem_cartId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "productId"
                   ],
-                  "name": "CartItem_productId_idx_5858600a",
-                  "prefix": "CartItem_productId_idx",
+                  "name": "cartitem_productId_idx_5858600a",
+                  "prefix": "cartitem_productId_idx",
                   "unique": false
                 }
               ],
@@ -2502,7 +2502,7 @@
                 }
               ]
             },
-            "Category": {
+            "category": {
               "columns": {
                 "categoryName": {
                   "codecId": "sql/varchar@1",
@@ -2568,7 +2568,7 @@
               },
               "uniques": []
             },
-            "Delivery": {
+            "delivery": {
               "columns": {
                 "createdAt": {
                   "codecId": "mysql/datetime@1",
@@ -2665,14 +2665,14 @@
                       "orderId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Delivery"
+                    "tableName": "delivery"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Order"
+                    "tableName": "order"
                   }
                 }
               ],
@@ -2690,7 +2690,7 @@
                 }
               ]
             },
-            "Inventory": {
+            "inventory": {
               "columns": {
                 "fullBoxes": {
                   "codecId": "mysql/int@1",
@@ -2764,14 +2764,14 @@
                       "productId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Inventory"
+                    "tableName": "inventory"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Product"
+                    "tableName": "product"
                   }
                 }
               ],
@@ -2789,7 +2789,7 @@
                 }
               ]
             },
-            "InventoryTransaction": {
+            "inventorytransaction": {
               "columns": {
                 "boxChange": {
                   "codecId": "mysql/int@1",
@@ -2887,7 +2887,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "InventoryTransaction_createdBy_idx_ba0f792f"
+                    "name": "inventorytransaction_createdBy_idx_ba0f792f"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -2895,19 +2895,19 @@
                       "createdBy"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "InventoryTransaction"
+                    "tableName": "inventorytransaction"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 },
                 {
                   "index": {
-                    "name": "InventoryTransaction_productId_idx_5858600a"
+                    "name": "inventorytransaction_productId_idx_5858600a"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -2915,19 +2915,19 @@
                       "productId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "InventoryTransaction"
+                    "tableName": "inventorytransaction"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Product"
+                    "tableName": "product"
                   }
                 },
                 {
                   "index": {
-                    "name": "InventoryTransaction_referenceOrderId_idx_662ca28c"
+                    "name": "inventorytransaction_referenceOrderId_idx_662ca28c"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -2935,14 +2935,14 @@
                       "referenceOrderId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "InventoryTransaction"
+                    "tableName": "inventorytransaction"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Order"
+                    "tableName": "order"
                   }
                 }
               ],
@@ -2951,8 +2951,8 @@
                   "columns": [
                     "createdBy"
                   ],
-                  "name": "InventoryTransaction_createdBy_idx_ba0f792f",
-                  "prefix": "InventoryTransaction_createdBy_idx",
+                  "name": "inventorytransaction_createdBy_idx_ba0f792f",
+                  "prefix": "inventorytransaction_createdBy_idx",
                   "unique": false
                 },
                 {
@@ -2960,24 +2960,24 @@
                     "productId",
                     "createdAt"
                   ],
-                  "name": "InventoryTransaction_productId_createdAt_idx_58d1a09b",
-                  "prefix": "InventoryTransaction_productId_createdAt_idx",
+                  "name": "inventorytransaction_productId_createdAt_idx_58d1a09b",
+                  "prefix": "inventorytransaction_productId_createdAt_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "productId"
                   ],
-                  "name": "InventoryTransaction_productId_idx_5858600a",
-                  "prefix": "InventoryTransaction_productId_idx",
+                  "name": "inventorytransaction_productId_idx_5858600a",
+                  "prefix": "inventorytransaction_productId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "referenceOrderId"
                   ],
-                  "name": "InventoryTransaction_referenceOrderId_idx_662ca28c",
-                  "prefix": "InventoryTransaction_referenceOrderId_idx",
+                  "name": "inventorytransaction_referenceOrderId_idx_662ca28c",
+                  "prefix": "inventorytransaction_referenceOrderId_idx",
                   "unique": false
                 }
               ],
@@ -2988,7 +2988,7 @@
               },
               "uniques": []
             },
-            "Order": {
+            "order": {
               "columns": {
                 "createdAt": {
                   "codecId": "mysql/datetime@1",
@@ -3099,7 +3099,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Order_userId_idx_a489d58a"
+                    "name": "order_userId_idx_a489d58a"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -3107,14 +3107,14 @@
                       "userId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Order"
+                    "tableName": "order"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -3124,8 +3124,8 @@
                     "orderStatus",
                     "createdAt"
                   ],
-                  "name": "Order_orderStatus_createdAt_idx_ea0aa662",
-                  "prefix": "Order_orderStatus_createdAt_idx",
+                  "name": "order_orderStatus_createdAt_idx_ea0aa662",
+                  "prefix": "order_orderStatus_createdAt_idx",
                   "unique": false
                 },
                 {
@@ -3133,16 +3133,16 @@
                     "userId",
                     "createdAt"
                   ],
-                  "name": "Order_userId_createdAt_idx_f726f04a",
-                  "prefix": "Order_userId_createdAt_idx",
+                  "name": "order_userId_createdAt_idx_f726f04a",
+                  "prefix": "order_userId_createdAt_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "userId"
                   ],
-                  "name": "Order_userId_idx_a489d58a",
-                  "prefix": "Order_userId_idx",
+                  "name": "order_userId_idx_a489d58a",
+                  "prefix": "order_userId_idx",
                   "unique": false
                 }
               ],
@@ -3159,7 +3159,7 @@
                 }
               ]
             },
-            "OrderItem": {
+            "orderitem": {
               "columns": {
                 "id": {
                   "codecId": "mysql/int@1",
@@ -3245,7 +3245,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "OrderItem_orderId_idx_d284871b"
+                    "name": "orderitem_orderId_idx_d284871b"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -3253,19 +3253,19 @@
                       "orderId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "OrderItem"
+                    "tableName": "orderitem"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Order"
+                    "tableName": "order"
                   }
                 },
                 {
                   "index": {
-                    "name": "OrderItem_productId_idx_5858600a"
+                    "name": "orderitem_productId_idx_5858600a"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -3273,14 +3273,14 @@
                       "productId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "OrderItem"
+                    "tableName": "orderitem"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Product"
+                    "tableName": "product"
                   }
                 }
               ],
@@ -3289,16 +3289,16 @@
                   "columns": [
                     "orderId"
                   ],
-                  "name": "OrderItem_orderId_idx_d284871b",
-                  "prefix": "OrderItem_orderId_idx",
+                  "name": "orderitem_orderId_idx_d284871b",
+                  "prefix": "orderitem_orderId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "productId"
                   ],
-                  "name": "OrderItem_productId_idx_5858600a",
-                  "prefix": "OrderItem_productId_idx",
+                  "name": "orderitem_productId_idx_5858600a",
+                  "prefix": "orderitem_productId_idx",
                   "unique": false
                 }
               ],
@@ -3309,7 +3309,7 @@
               },
               "uniques": []
             },
-            "Payment": {
+            "payment": {
               "columns": {
                 "amountCollected": {
                   "codecId": "mysql/decimal-bignumber@1",
@@ -3425,7 +3425,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Payment_collectedBy_idx_995543b0"
+                    "name": "payment_collectedBy_idx_995543b0"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -3433,14 +3433,14 @@
                       "collectedBy"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Payment"
+                    "tableName": "payment"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 },
                 {
@@ -3455,14 +3455,14 @@
                       "orderId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Payment"
+                    "tableName": "payment"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Order"
+                    "tableName": "order"
                   }
                 }
               ],
@@ -3471,8 +3471,8 @@
                   "columns": [
                     "collectedBy"
                   ],
-                  "name": "Payment_collectedBy_idx_995543b0",
-                  "prefix": "Payment_collectedBy_idx",
+                  "name": "payment_collectedBy_idx_995543b0",
+                  "prefix": "payment_collectedBy_idx",
                   "unique": false
                 }
               ],
@@ -3489,7 +3489,7 @@
                 }
               ]
             },
-            "Product": {
+            "product": {
               "columns": {
                 "categoryId": {
                   "codecId": "mysql/int@1",
@@ -3610,7 +3610,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Product_categoryId_idx_15c304f2"
+                    "name": "product_categoryId_idx_15c304f2"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -3618,14 +3618,14 @@
                       "categoryId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Product"
+                    "tableName": "product"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Category"
+                    "tableName": "category"
                   }
                 }
               ],
@@ -3634,16 +3634,16 @@
                   "columns": [
                     "categoryId"
                   ],
-                  "name": "Product_categoryId_idx_15c304f2",
-                  "prefix": "Product_categoryId_idx",
+                  "name": "product_categoryId_idx_15c304f2",
+                  "prefix": "product_categoryId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "productName"
                   ],
-                  "name": "Product_productName_idx_f598d44c",
-                  "prefix": "Product_productName_idx",
+                  "name": "product_productName_idx_f598d44c",
+                  "prefix": "product_productName_idx",
                   "unique": false
                 }
               ],
@@ -3660,7 +3660,7 @@
                 }
               ]
             },
-            "ProductImage": {
+            "productimage": {
               "columns": {
                 "id": {
                   "codecId": "mysql/int@1",
@@ -3697,7 +3697,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "ProductImage_productId_idx_5858600a"
+                    "name": "productimage_productId_idx_5858600a"
                   },
                   "onDelete": "restrict",
                   "source": {
@@ -3705,14 +3705,14 @@
                       "productId"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "ProductImage"
+                    "tableName": "productimage"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "unbound",
-                    "tableName": "Product"
+                    "tableName": "product"
                   }
                 }
               ],
@@ -3721,8 +3721,8 @@
                   "columns": [
                     "productId"
                   ],
-                  "name": "ProductImage_productId_idx_5858600a",
-                  "prefix": "ProductImage_productId_idx",
+                  "name": "productimage_productId_idx_5858600a",
+                  "prefix": "productimage_productId_idx",
                   "unique": false
                 }
               ],
@@ -3739,7 +3739,7 @@
                 }
               ]
             },
-            "User": {
+            "user": {
               "columns": {
                 "createdAt": {
                   "codecId": "mysql/datetime@1",
@@ -3939,10 +3939,10 @@
         "id": "unbound"
       }
     },
-    "storageHash": "9516a046a8d3e51f3e8cc87974b19c8017f466355086151966ffdca497962b77"
+    "storageHash": "f499e2ef15b38ea6c3f843f4f111421687d4f96487c4b3ab3c7855115e041742"
   },
   "execution": {
-    "executionHash": "9deb5a3a1c25cf6dc6764ce5189301df7b7b5fba2bd550e392d3852f1cc70624",
+    "executionHash": "640a4649d65e8e683e841e628f5a3a30e5bf713fc10344b5975bf2c14f132501",
     "mutations": {
       "defaults": [
         {
@@ -3955,7 +3955,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Cart",
+            "entry": "cart",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -3970,7 +3970,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "CartItem",
+            "entry": "cartitem",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -3985,7 +3985,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Category",
+            "entry": "category",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -4000,7 +4000,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Delivery",
+            "entry": "delivery",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -4015,7 +4015,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Inventory",
+            "entry": "inventory",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -4030,7 +4030,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Order",
+            "entry": "order",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -4045,7 +4045,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Payment",
+            "entry": "payment",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -4060,7 +4060,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Product",
+            "entry": "product",
             "field": "updatedAt",
             "namespace": "unbound"
           }
@@ -4075,7 +4075,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "User",
+            "entry": "user",
             "field": "updatedAt",
             "namespace": "unbound"
           }
