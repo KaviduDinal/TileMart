@@ -1,4 +1,3 @@
-
 // use prisma-8
 
 enum DeliveryStatus {
@@ -19,4 +18,6 @@ model Delivery {
   updatedAt      temporal.UpdatedAt
 
   order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@map("delivery")
 }

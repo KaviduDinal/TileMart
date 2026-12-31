@@ -1,4 +1,3 @@
-
 // use prisma-8
 
 enum InventoryTransactionType {
@@ -20,6 +19,8 @@ model Inventory {
   updatedAt     temporal.UpdatedAt
 
   product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  
+    @@map("inventory")
 }
 
 model InventoryTransaction {
@@ -40,4 +41,6 @@ model InventoryTransaction {
 
   @@index([productId, createdAt])
   @@index([referenceOrderId])
+
+  @@map("inventorytransaction")
 }
